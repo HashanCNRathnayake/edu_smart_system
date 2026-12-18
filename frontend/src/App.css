@@ -713,3 +713,13 @@ button {
     grid-template-columns: 1fr;
   }
 }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+.nav-link:disabled:hover { background: transparent; }
+
+.auth-screen { min-height:100vh; display:grid; place-content:center; padding:24px; background:#f3f7fb; color:#14243b; }
+.auth-card { width:min(380px, 85vw); display:grid; gap:16px; padding:32px; background:white; border:1px solid #dbe4ef; border-radius:16px; box-shadow:0 12px 40px #14243b12; }
+.auth-card label { display:grid; gap:6px; font-weight:600; }
+.auth-card input { padding:12px; border:1px solid #aebdce; border-radius:8px; font:inherit; }
+.auth-card button,.logout-button { padding:10px 16px; border:0; border-radius:8px; background:#0869b5; color:white; cursor:pointer; font:inherit; }
+.auth-card button:disabled,.logout-button:disabled { opacity:.6; cursor:wait; }
+.auth-card [role=alert] { color:#b42318; }

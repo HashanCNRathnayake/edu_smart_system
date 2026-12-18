@@ -13,6 +13,9 @@ class Student(models.Model):
 
     student_number = models.CharField(max_length=30, unique=True)
 
+    # Store a bounded, normalized portrait in the database; never expose a public media URL.
+    photo = models.BinaryField(null=True, editable=False)
+
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
 
@@ -52,3 +55,11 @@ class Student(models.Model):
 
     def __str__(self):
         return f"{self.student_number} - {self.first_name} {self.last_name}"
+
+class StudentNumberCounter(models.Model):
+    last_number = models.PositiveBigIntegerField(default=0)
+
+
+class LegacyStudentNumber(models.Model):
+    number = models.CharField(max_length=30, unique=True)
+    student = models.ForeignKey(Student, on_delete=models.PROTECT)

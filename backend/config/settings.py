@@ -51,7 +51,21 @@ INSTALLED_APPS = [
     # Local applications
     "apps.accounts",
     "apps.students",
+    "apps.teachers",
+    "apps.courses",
+    "apps.timetable",
+    "apps.attendance",
+    "apps.payments",
+    "apps.payroll",
+    "apps.registration",
+    "apps.assistant",
+    "apps.notifications",
+    "apps.institution",
+    
 ]
+
+# Local OCR engine configuration
+TESSERACT_CMD = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -122,7 +136,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = "en-us"
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Colombo"
 
 USE_I18N = True
 
@@ -148,3 +162,31 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
 }
+
+
+# EduSmart email security
+FRONTEND_URL = env(
+    'FRONTEND_URL',
+    default='http://127.0.0.1:5173'
+)
+
+PASSWORD_RESET_TIMEOUT = 1800
+
+EMAIL_BACKEND = env(
+    'EMAIL_BACKEND',
+    default='django.core.mail.backends.console.EmailBackend'
+)
+
+EMAIL_HOST = env('EMAIL_HOST', default='localhost')
+EMAIL_PORT = env.int('EMAIL_PORT', default=587)
+EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
+EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
+
+DEFAULT_FROM_EMAIL = env(
+    'DEFAULT_FROM_EMAIL',
+    default='edusmart@localhost'
+)
+
+EMAIL_TIMEOUT = 15
+

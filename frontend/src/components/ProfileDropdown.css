@@ -1,0 +1,14 @@
+/* Scoped account styles preserve the existing dashboard layout. */
+.account-dropdown { position: relative; flex-shrink: 0; }
+.account-trigger { border: 0; background: transparent; color: #13283e; padding: 6px; border-radius: 8px; cursor: pointer; text-align: left; }
+.account-trigger:hover, .account-trigger:focus-visible { background: #eef5fa; }
+.account-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 100; width: min(280px, calc(100vw - 24px)); background: white; color: #13283e; border: 1px solid #dce4ec; border-radius: 10px; box-shadow: 0 8px 24px #13283e22; padding: 6px; }
+.account-panel[hidden] { display: none; }
+.account-details { display: flex; flex-direction: column; gap: 5px; padding: 10px; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; font-size: 13px; }
+.account-details span { color: #50647b; }
+.account-details .account-verified { display: flex; align-items: center; gap: 6px; color: #087443; }
+.account-panel button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 6px; background: transparent; color: inherit; text-align: left; cursor: pointer; font: inherit; font-size: 13px; }
+.account-panel button:hover, .account-panel button:focus-visible { background: #eef5fa; }
+.account-panel .account-signout { color: #b91c1c; border-top: 1px solid #e2e8f0; }
+.account-panel button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 700px) { .account-trigger .profile-copy { display: none; } .account-trigger { gap: 4px; } }

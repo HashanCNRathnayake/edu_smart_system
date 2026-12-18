@@ -1,3 +1,4 @@
+from django.db import models
 from django.contrib.auth.models import AbstractUser
 
 
@@ -10,4 +11,4 @@ class User(AbstractUser):
     extend the user model as the system grows.
     """
 
-    pass
+    verified_email = models.EmailField(blank=True, default="")
